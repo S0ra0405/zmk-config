@@ -84,6 +84,103 @@
     };
 
     behaviors {
+        us_minus: us_minus {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp MINUS>, <&kp LS(INT_RO)>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+        us_quote: us_quote {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LS(N7)>, <&kp LS(N2)>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+        us_semi: us_semi {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp SEMICOLON>, <&kp SQT>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+        us_eq: us_eq {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LS(MINUS)>, <&kp LS(SEMICOLON)>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+        us_slash: us_slash {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp INT_RO>, <&kp LS(INT_YEN)>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+        us_grave: us_grave {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LS(LEFT_BRACKET)>, <&kp LS(EQUAL)>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+        us_n0: us_n0 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&mt LEFT_SHIFT KP_NUMBER_0>, <&kp LS(N9)>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+        us_n1: us_n1 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp KP_NUMBER_1>, <&kp LS(N1)>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+        us_n2: us_n2 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp KP_NUMBER_2>, <&kp LEFT_BRACKET>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+        us_n3: us_n3 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp KP_NUMBER_3>, <&kp LS(N3)>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+        us_n4: us_n4 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp KP_NUMBER_4>, <&kp LS(N4)>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+        us_n5: us_n5 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp KP_NUMBER_5>, <&kp LS(N5)>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+        us_n6: us_n6 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp KP_NUMBER_6>, <&kp EQUAL>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+        us_n7: us_n7 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp KP_NUMBER_7>, <&kp LS(N6)>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+        us_n8: us_n8 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp KP_NUMBER_8>, <&kp LS(SQT)>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+        us_n9: us_n9 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp KP_NUMBER_9>, <&kp LS(N8)>;
+            mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+
         rsr_page: rsr_page {
             compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
@@ -114,8 +211,8 @@
         default_layer {
             bindings = <
 &kp Q             &kp W         &kp E         &kp R                        &kp T                                                          &kp Y        &kp U  &lt 5 I    &kp O    &kp P
-&kp A             &kp S         &kp D         &kp F                        &kp G        &kp LS(LG(S))                      &kp MINUS      &kp H        &kp J  &kp K      &kp L    &kp LS(N7)
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                        &kp B        &kp SQT                          &kp SEMICOLON  &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
+&kp A             &kp S         &kp D         &kp F                        &kp G        &kp LS(LG(S))                      &us_minus      &kp H        &kp J  &kp K      &kp L    &us_quote
+&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                        &kp B        &kp SQT                          &us_semi  &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
 &kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_layer_0 6 INT_MUHENKAN  &lt 2 SPACE  &lt_to_layer_0 3 INT_HENKAN      &kp BACKSPACE  &lt 1 ENTER                             &kp DEL
             >;
 
@@ -135,9 +232,9 @@
 
         NUM {
             bindings = <
-&kp MINUS                   &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp LS(SEMICOLON)                                                   &kp EQUAL         &kp LS(N6)      &kp LS(EQUAL)       &kp LS(N8)  &kp LS(N9)
-&kp SLASH                   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp LS(SQT)  &kp LC(LA(KP_NUMBER_0))      &kp LS(INT_RO)  &kp EXCLAMATION   &kp LEFT_BRACKET        &kp HASH        &kp DOLLAR            &kp PERCENT
-&mt LEFT_SHIFT KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD    &kp LS(MINUS)                    &trans          &kp RIGHT_BRACKET  &kp NON_US_HASH  &kp LS(RIGHT_BRACKET)  &kp LS(NON_US_HASH)       &kp INT_RO
+&us_minus                   &us_n7  &us_n8  &us_n9  &kp LS(SEMICOLON)                                                   &kp EQUAL         &kp LS(N6)      &kp LS(EQUAL)       &kp LS(N8)  &kp LS(N9)
+&kp SLASH                   &us_n4  &us_n5  &us_n6  &kp LS(SQT)  &kp LC(LA(KP_NUMBER_0))      &kp LS(INT_RO)  &kp EXCLAMATION   &kp LEFT_BRACKET        &kp HASH        &kp DOLLAR            &kp PERCENT
+&us_n0  &us_n1  &us_n2  &us_n3  &kp PERIOD    &us_eq                     &us_grave          &kp RIGHT_BRACKET  &kp NON_US_HASH  &kp LS(RIGHT_BRACKET)  &kp LS(NON_US_HASH)       &us_slash
 &trans                      &trans           &trans           &trans           &trans        &trans                       &trans          &trans                                                                     &kp LS(INT_YEN)
             >;
 
